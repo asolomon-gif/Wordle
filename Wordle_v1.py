@@ -1,5 +1,8 @@
+import tkinter as tk
+from tkinter import font as tkfont
 from pathlib import Path
 import random
+
 word_file = Path("5-letter-words.txt")
 
 def find_word_file():
@@ -43,9 +46,18 @@ def score_guess(guess: str, target: str):
         if result[i] in ("G", "Y"):
             if target.count(guess[i]) > guess.count(guess[i]):
                 result[i] = "O"
-
-            
+        
     return result
+
+BG = "#121213"
+
+app = tk.Tk()
+app.title("Wordle")
+app.configure(bg=BG)
+app.resizable(False, False)
+app.geometry("400x600")
+
+app.mainloop()
 
 def emoji_feedback(score):
     emoji_map = {"G": "🟩", "Y": "🟨", "B": "⬛", "O": "🟧"}
@@ -55,7 +67,7 @@ def main():
     print("wordle test project")
     # using the word file to call on a random element in the file
     words = load_word_bank(word_file)
-    target = "trees" #random.choice(words)
+    target = random.choice(words)
     
     board = []
     
